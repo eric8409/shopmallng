@@ -22,3 +22,21 @@
   color: #888;
   padding: 50px;
 }
+/* 1. 啟用水平滾動條 */
+.cart-table-wrapper {
+  overflow-x: auto; /* <--- 關鍵：當內容超出寬度時自動顯示滾輪 */
+  -webkit-overflow-scrolling: touch; /* 改善 iOS 上的滑動體驗 */
+  width: 100%;
+}
+
+/* 2. 設定表格的最小寬度 */
+.cart-table {
+  /* <--- 關鍵：確保表格本身有一個固定的最小寬度，以觸發滾動 */
+  min-width: 700px;
+}
+
+/* 3. 確保單元格內容可以單行顯示，直到觸發滾動 */
+.cart-table .mat-cell,
+.cart-table .mat-header-cell {
+  white-space: nowrap; /* 保持內容在單行顯示 */
+}

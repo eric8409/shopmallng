@@ -1,4 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  box-sizing: border-box; /* 防止邊界溢出 */
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-weight: normal;
+}
+
+.main-content-container {
+  padding: 0 15px;
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  .main-content-container {
+    padding: 0 20px;
+  }
+}
+

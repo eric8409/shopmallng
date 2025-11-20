@@ -1,9 +1,36 @@
+/* src/app/chart/chart.component.css */
+
+/* 新增一個容器來並排顯示圖表 */
+.charts-grid {
+  display: flex;       /* 啟用 Flexbox */
+  flex-wrap: wrap;     /* 允許在空間不足時自動換行 (響應式) */
+  gap: 20px;           /* 圖表卡片之間的間距 */
+  justify-content: center; /* 水平居中對齊圖表 */
+  width: 100%;
+}
+
+/* 設定圖表容器的通用樣式 */
 .chart-container {
-  width: 80%; /* 調整圖表寬度 */
-  height: 500px; /* 調整圖表高度 */
-  margin: 20px auto;
+  margin: 20px 0;
   padding: 20px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
   border-radius: 8px;
   background-color: white;
+
+  /* 限制單個圖表的最大寬度，使其整體看起來不會太大 */
+  max-width: 600px;
+  width: 100%; /* 在 max-width 限制內佔滿可用寬度 */
+}
+
+/* 讓並排的圖表平均分配空間 */
+.charts-grid .chart-container {
+  /* 允許彈性增長，基礎寬度約為 50% */
+  flex: 1 1 calc(50% - 10px);
+  min-width: 300px; /* 避免在小螢幕時被壓縮得太小 */
+}
+
+/* 確保 canvas 元素本身能夠響應式調整大小 */
+canvas {
+  max-width: 100%;
+  height: auto;
 }

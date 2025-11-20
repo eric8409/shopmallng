@@ -17,8 +17,9 @@ interface AuthResponse {
 })
 export class DataService {
   // 取得 API URL 的方法，請參考環境設定
-  private postUrl = 'http://localhost:8080/users/register';
-  private getUrl = 'http://localhost:8080/users/login'
+  private postUrl = ' http://localhost:8080/users/register';
+  private getUrl = ' http://localhost:8080/users/login';
+  // https://shopmallj.onrender.com
 
   constructor(private http: HttpClient) {
   }

@@ -1,45 +1,49 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DataService } from '../services/data.service';
-import {NgForm} from "@angular/forms";
-import {Router} from "@angular/router";
-import {AuthService} from "../services/auth.service";
+import { NgForm, FormsModule } from "@angular/forms";
+import { Router } from "@angular/router";
+import { AuthService } from "../services/auth.service";
+import { RegisterComponent } from '../register/register.component'; // 匯入子組件
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-login',
+  standalone: true,
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule,
+    RegisterComponent // 加入 RegisterComponent
+  ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
-
-
   formData = { email: '', password: '' };
-
-
-
-  constructor(private dataService: DataService,  private router: Router, private authService: AuthService) {}
-
+  constructor(private dataService: DataService, private router: Router, private authService: AuthService) {}
   onSubmit() {
     this.dataService.loginData(this.formData).subscribe(
       response => {
-        confirm('登入成功!!!');
-        // 假設後端返回的物件中，JWT Token 欄位名稱是 access_token
+        alert('登入成功!!!');
         localStorage.setItem('access_token', response.access_token);
-        // 儲存使用者 ID 到 AuthService
         this.authService.setUserId(response.user_id);
-        this.router.navigate(['/home']); // 推薦導向首頁
+        this.router.navigate(['/home']);
         console.log('Data posted successfully', response);
-
       },
       error => {
-        confirm('登入失敗');
+        alert('登入失敗');
         console.error('Error posting data', error);
       }
     );
   }
-
   resetForm(form: NgForm): void {
-    form.reset(); // Resets the form fields and state
+    form.reset();
   }
-
-
 }

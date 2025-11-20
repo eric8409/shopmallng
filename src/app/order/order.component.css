@@ -1,102 +1,201 @@
-/* orders.component.css */
+/* src/app/order/order.component.css */
+
+/* 定義 CSS 變數，便於管理主題色 */
+:root {
+  --primary-color-dark: #455a64; /* 深藍灰色 (表頭背景) */
+  --text-color-dark: #333; /* 主要深色文字 */
+  --background-grey: #f0f4f8; /* 柔和背景灰 (容器背景) */
+  --card-bg: #ffffff; /* 卡片/列背景 */
+  --even-row-bg: #f5f5f5; /* 淺灰色用於隔行 */
+  --hover-bg: #e0e0e0; /* 中性灰色懸停 */
+  --border-light: #ddd; /* 淺色邊框 */
+  --border-lighter: rgba(238, 238, 238, 0.44); /* 更淺色邊框 */
+  --selected-row-bg: #ff9800; /* 新增：選取行的橙色背景 */
+  --selected-row-text: #fff; /* 新增：選取行的白色文字 */
+}
+
+
+/* src/app/order/order.component.css */
 
 /* 設定整個表格容器的樣式 */
 .orders-table-container {
-  overflow-x: auto; /* 在小螢幕上允許水平滾動 */
-  margin-top: 20px;
+  overflow-x: auto; /* <--- 確保這裡是 auto 或 scroll */
+  margin-top: 30px;
+  background-color: var(--background-grey);
+  padding: 15px;
+  border-radius: 8px;
+
+  /* 移除這兩行，因為我們現在不需要垂直滾輪 */
+  /* max-height: 500px; */
+  /* overflow-y: auto; */
 }
 
-/* 設定 mat-table 的基礎樣式 */
+/* 確保 mat-table 內容足夠寬，才會觸發滾動 */
 .mat-table {
-  width: 100%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* 確保表格寬度可以隨著內容增加而超出容器 */
+  width: max-content;
+  min-width: 100%; /* 至少要滿版，超出再滾動 */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
   border-radius: 8px;
-  overflow: hidden; /* 確保圓角效果生效 */
+  overflow: hidden;
 }
+
 
 /* 設定表頭單元格的樣式 */
 .mat-header-cell {
-  background-color: #3f51b5; /* 使用 Material Design 主要藍色 */
+  background-color: var(--primary-color-dark);
   color: #fff; /* 白色文字 */
-  font-weight: bold;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 15px;
 }
 
 /* 設定資料列的樣式 */
 .mat-row {
-  background-color: #fff; /* 白色背景 */
-  transition: background-color 0.3s ease;
+  background-color: var(--card-bg);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* 隔行換色，提升可讀性 */
+/* 隔行換色，提升可讀性並平衡亮度 */
 .mat-row:nth-child(even) {
-  background-color: #f5f5f5; /* 淺灰色 */
+  background-color: var(--even-row-bg);
 }
 
 /* 滑鼠懸停在資料列上時的顏色效果 */
 .mat-row:hover {
-  background-color: #bbdefb; /* 淺藍色 */
+  background-color: var(--hover-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
+
+/* 點選行時的選取樣式 */
+.mat-row.is-selected {
+  background-color: var(--selected-row-bg);
+  font-weight: bold;
+}
+
+/* 確保當行被選中時，文字顏色也正確 */
+.mat-row.is-selected .mat-cell {
+  color: var(--selected-row-text);
+}
+
 
 /* 設定資料單元格的樣式 */
 .mat-cell {
-  color: #333; /* 深灰色文字 */
-  font-size: 13px;
+  color: var(--text-color-dark);
+  font-size: 14px;
 }
 
-/* 定義特定欄位的樣式（可選） */
-/* 例如，讓 ID 欄位靠右對齊 */
-.mat-column-order_id, .mat-column-item_id {
+/* 定義特定欄位的樣式 */
+.mat-column-order_id, .mat-column-item_id, .mat-column-quantity {
   text-align: right;
+  padding-right: 15px;
 }
 
 /* 確保表格內容在卡片內有足夠的空間 */
 mat-card-content {
-  padding: 20px;
+  padding: 20px 24px;
+  background-color: var(--card-bg);
 }
 
 .order-form-card {
-  max-width: 600px;
+  max-width: 650px;
   margin: 20px auto;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
 mat-form-field {
-  width: 100%; /* 讓輸入框佔滿整行 */
-  margin-bottom: 10px;
+  width: 100%;
+  margin-bottom: 5px;
 }
 
+/* 共用按鈕容器樣式 */
+.form-actions, .submit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+/* 為所有按鈕添加平滑過渡效果 */
 .form-actions button, .submit-actions button {
-  margin-right: 10px;
-  margin-bottom: 10px;
+  transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
 }
 
+/* 按鈕 Hover 特效 */
+.form-actions button:hover, .submit-actions button:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 按鈕 Active (按下) 特效 */
+.form-actions button:active, .submit-actions button:active {
+  transform: scale(0.98);
+}
+
+
+/* 購物項目清單容器 */
 .item-list-container {
-  margin-top: 20px;
+  margin-top: 25px;
   padding: 15px;
-  background-color: #f9f9f9;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  background-color: var(--even-row-bg);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.item-list-container h3 {
+  margin-top: 0;
+  color: var(--text-color-dark);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 10px;
 }
 
 .order-item-image {
-  width: 50px; /* 圖片寬度 */
-  height: 50px; /* 圖片高度 */
-  object-fit: cover; /* 確保圖片不被拉伸 */
-  margin-right: 10px;
-  border-radius: 4px; /* 圓角效果 */
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  margin-right: 15px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* 移除無序列表的預設樣式 */
 .item-list-container ul {
-  list-style-type: none; /* 將項目符號設置為無 */
-  padding: 0;            /* 移除預設的左側內邊距，使列表對齊 */
-  margin: 0;             /* 移除預設的外邊距 */
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
-/* 調整列表項目的間距，使其看起來更整齊 */
+/* 調整列表項目的間距 */
 .item-list-container li {
-  margin-bottom: 10px;   /* 增加項目之間的垂直間距 */
-  /* 如果您導入了圖片，這裡可以確保垂直對齊 */
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-lighter);
+}
+
+.item-list-container li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+
+/* 載入中的樣式 */
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  text-align: center;
+  color: #555;
+}
+
+.no-orders-message {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-style: italic;
 }

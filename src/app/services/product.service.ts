@@ -13,12 +13,12 @@ export class ProductService {
 
 
 
-  private getUrl = 'http://localhost:8080/products';
+  private getUrl = ' http://localhost:8080/products';
 
 
 
   getProductsWithParams(params: HttpParams): Observable<any> {
-    return this.http.get('http://localhost:8080/products', { params });
+    return this.http.get(' http://localhost:8080/products', { params });
   }
 
   getProductById(id: number): Observable<any> {

@@ -1,5 +1,21 @@
-<div class="chart-container">
-  <h2>商品庫存</h2>
-  <!-- 這是圖表繪製的畫布，使用 #stockChartCanvas 讓 TS 能夠參考到它 -->
-  <canvas #stockChartCanvas></canvas>
+<!-- src/app/chart/chart.component.html -->
+
+<div class="charts-grid">
+  <!-- 第一個圖表容器 (長條圖) -->
+  <div class="chart-container">
+    <h2>長條圖(商品庫存)</h2>
+    <canvas #stockChartCanvas></canvas>
+  </div>
+
+  <!-- 第二個圖表容器 (圓餅圖) -->
+  <div class="chart-container">
+    <h2>圓餅圖(庫存數量)</h2>
+    <canvas #categoryPieChartCanvas></canvas>
+  </div>
+
+  <!-- 第三個圖表容器 (新增：折線圖) -->
+  <div class="chart-container">
+    <h2>折線圖(每日購買量)</h2>
+    <canvas #orderHistoryChartCanvas></canvas>
+  </div>
 </div>

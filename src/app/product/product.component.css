@@ -1,171 +1,133 @@
-.chart-container {
-  width: 80%; /* 控制圖表寬度 */
-  height: 400px; /* 控制圖表高度 */
-  margin: 20px auto; /* 置中並增加邊距 */
+/* 設定搜尋表單卡片樣式並使其固定 (sticky) */
+.search-form-card {
+  position: sticky; /* 使元素在滾動時固定 */
+  top: 0;           /* 固定在視窗頂部 */
+  z-index: 10;      /* 確保它在滾動內容的上方 */
+  background-color: white; /* 防止內容從下方透上來 */
 }
 
+/* 設定圖表容器的樣式 (保持不變) */
+.chart-container {
+  width: 80%;
+  height: 400px;
+  margin: 20px auto;
+}
 
-  /* 設定整個表格的樣式 */
+/* 核心變更 1: 包裹容器負責滾動 */
+.table-scroll-wrapper {
+  overflow-x: auto; /* 啟用水平滾動條 */
+  -webkit-overflow-scrolling: touch; /* 確保 iOS 上滾動流暢 */
+  width: 100%; /* 填滿螢幕寬度 */
+}
 
-  .product-table {
-    width: 100%;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    overflow: hidden; /* 確保圓角效果在表格上生效 */
-  }
+/* 核心變更 2: 設定表格的最小寬度 */
+.product-table {
+  /* 確保表格有足夠的最小寬度來容納所有欄位 */
+  /* 請根據您的內容嘗試調整這個值，如果還是不夠，請增加它 */
+  min-width: 950px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  /* 移除 width: 100%; 或 max-width: 100%; 以避免衝突 */
+}
 
-  /* 設定表頭為深藍色 */
+/* 設定表頭為深藍色 */
+.product-table .mat-header-cell {
+  background-color: #1565C0;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  white-space: nowrap;
+}
 
-  .product-table .mat-header-cell {
-    background-color: #1565C0; /* 深藍色 */
-    color: #ffffff; /* 白色文字 */
-    font-weight: bold;
-    font-size: 14px;
-  }
+/* 設定資料列的樣式 */
+.product-table .mat-row {
+  background-color: #f0f8ff;
+}
 
-  /* 設定資料列的樣式 */
+/* 設定滑鼠滑過資料列時的背景色 */
+.product-table .mat-row:hover {
+  background-color: #bbdefb;
+}
 
-  .product-table .mat-row {
-    background-color: #f0f8ff; /* 淺藍色 */
-  }
+/* 隔行換色，使用更淺的藍色 */
+.product-table .mat-row:nth-child(even) {
+  background-color: #e3f2fd;
+}
 
-  /* 設定滑鼠滑過資料列時的背景色 */
+/* 設定單元格的樣式 */
+.product-table .mat-cell {
+  color: #333333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-  .product-table .mat-row:hover {
-    background-color: #bbdefb; /* 更深的藍色 */
-  }
+/* 設定圖片的固定大小 */
+.mat-table-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
 
-  /* 隔行換色，使用更淺的藍色 */
+/* 設定圖片所在欄位的寬度 */
+.mat-column-image_url {
+  flex: 0 0 100px;
+  width: 100px;
+}
 
-  .product-table .mat-row:nth-child(even) {
-    background-color: #e3f2fd; /* 非常淺的藍色 */
-  }
+/* 設定被選中列的顏色 */
+.selected-row {
+  background-color: #64b5f6 !important;
+  color: #fff;
+}
 
-  /* 設定單元格的樣式 */
+/* 表單佈局樣式 */
+.form-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
 
-  .product-table .mat-cell {
-    color: #333333; /* 深灰色文字 */
-  }
-
-  /* 設定圖片的固定大小 */
-
-  .mat-table-image {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-  }
-
-  /* 設定圖片所在欄位的寬度 */
-
-  .mat-column-image_url {
-    flex: 0 0 100px;
-    width: 100px;
-  }
-
-  /* 設定被選中列的顏色 */
-
-  .selected-row {
-    background-color: #64b5f6 !important; /* 你想要的顏色 */
-    color: #fff; /* 白色文字以增加可讀性 */
-  }
-
+/* 確保 mat-form-field 在小螢幕時也能自動換行 */
+@media (max-width: 600px) {
   .form-section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px; /* 控制欄位間距 */
-    align-items: center; /* 垂直置中對齊 */
+    flex-direction: column;
+    align-items: stretch;
   }
+}
 
-  /* 確保 mat-form-field 在小螢幕時也能自動換行 */
-  @media (max-width: 600px) {
-    .form-section {
-      flex-direction: column;
-      align-items: stretch;
-    }
-  }
+.search-form {
+  margin-top: 50px;
+}
 
-  .search-form {
-    margin-top: 50px; /* 這裡設定你希望往下移動的像素值 */
-  }
+/* 標準大按鈕樣式 */
+.large-button {
+  width: 120px;
+  height: 50px;
+  min-width: unset;
+  font-size: 15px;
+  padding: 10px 20px;
+}
 
-  .large-button {
-    width: 120px; /* 設定按鈕的固定寬度 */
-    height: 50px; /* 設定按鈕的固定高度 */
-    min-width: unset; /* 移除 Angular Material 的預設最小寬度限制 */
-    font-size: 15px; /* 放大字體大小 */
-    padding: 10px 20px; /* 增加內邊距 */
-  }
+/* 確保按鈕與輸入框在 actions-cell 中對齊 */
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 0px; /* 建議使用正數間距 */
+  flex-wrap: nowrap; /* 防止這裡的內容換行 */
+}
 
-  /* 放大「加入購物車」按鈕的樣式 */
+/* 調整 mat-form-field 在這個容器中的樣式，防止它佔用太多空間 */
+.actions-cell mat-form-field {
+  width: 60px; /* 放大輸入框 */
+  flex-shrink: 0; /* 確保它有足夠的空間，不會被擠壓 */
+}
 
-  .add-to-cart-button {
-    height: 50px; /* 設定按鈕高度 */
-    font-size: 16px; /* 設定字體大小 */
-    min-width: unset; /* 移除 Material 的最小寬度限制 */
-    padding: 0 24px; /* 設定左右內邊距 */
-    white-space: nowrap; /* 防止文字換行 */
-  }
+/* 調整購物車按鈕樣式，確保可見 */
+.add-to-cart-button {
+  min-width: unset; /* 移除 Material 的最小寬度限制 */
+  padding: 0; /* 移除內邊距 */
+}
 
-  /* 確保按鈕與輸入框在 actions-cell 中對齊 */
-
-  .actions-cell {
-    display: flex;
-    align-items: center; /* 垂直居中對齊 */
-    gap: 10px; /* 控制元素之間的間距 */
-  }
-
-  /* 調整 mat-form-field 在這個容器中的樣式 */
-
-  .actions-cell mat-form-field {
-    width: 80px; /* 固定輸入框寬度 */
-  }
-
-
-  /* 放大「加入購物車」按鈕的樣式 */
-
-  .add-to-cart-button {
-    height: 50px; /* 設定按鈕高度 */
-    font-size: 10px; /* 設定字體大小 */
-    min-width: unset; /* 移除 Material 的最小寬度限制 */
-    padding: 0 24px; /* 設定左右內邊距 */
-    white-space: nowrap; /* 防止文字換行 */
-  }
-
-  /* 確保按鈕與輸入框在 actions-cell 中對齊 */
-
-  .actions-cell {
-    display: flex;
-    align-items: center; /* 垂直居中對齊 */
-    gap: 10px; /* 控制元素之間的間距 */
-  }
-
-  /* 調整 mat-form-field 在這個容器中的樣式 */
-
-  .actions-cell mat-form-field {
-    width: 80px; /* 固定輸入框寬度 */
-  }
-
-  /* 確保按鈕與輸入框在 actions-cell 中對齊 */
-
-  .actions-cell {
-    display: flex;
-    align-items: center; /* 垂直居中對齊 */
-    gap: 10px; /* 控制元素之間的間距 */
-  }
-
-  /* 調整 mat-form-field 在這個容器中的樣式，防止它佔用太多空間 */
-
-  .actions-cell mat-form-field {
-    width: 80px; /* 固定輸入框寬度 */
-  }
-
-  /* 放大「加入購物車」按鈕的樣式 */
-
-  .add-to-cart-button {
-    height: 50px; /* 設定按鈕高度 */
-    font-size: 16px; /* 設定字體大小 */
-    min-width: unset; /* 移除 Material 的最小寬度限制 */
-    padding: 0 14px; /* 設定左右內邊距 */
-    white-space: nowrap; /* 防止文字換行 */
-  }
 
